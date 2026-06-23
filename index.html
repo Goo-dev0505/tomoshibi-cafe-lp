@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地下喫茶 ともしび｜階段を13段おりた、街の音が消える喫茶店</title>
+<meta name="description" content="東京の路地裏、地下へ続く階段の先にある自家焙煎の喫茶店「ともしび」。深煎りのネルドリップ珈琲と、静かに流れる時間を。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161210;
+    --bg-2:#1d1815;
+    --panel:#221b16;
+    --cream:#f3ece0;
+    --cream-dim:#cdc2b2;
+    --muted:#9a8d7c;
+    --amber:#e0a85e;
+    --amber-deep:#c8863a;
+    --line:rgba(224,168,94,.22);
+    --serif:"Shippori Mincho", serif;
+    --sans:"Zen Kaku Gothic New", sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:var(--sans);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1080px,92vw);margin-inline:auto}
+  .serif{font-family:var(--serif)}
+
+  /* placeholder image blocks */
+  .ph{
+    position:relative;
+    border-radius:4px;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 30% 15%, rgba(224,168,94,.30), rgba(224,168,94,0) 60%),
+      linear-gradient(160deg,#2a211a 0%,#1a1411 55%,#0f0c0a 100%);
+    border:1px solid var(--line);
+    display:flex;align-items:flex-end;
+    isolation:isolate;
+  }
+  .ph::after{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(60% 40% at 78% 80%, rgba(224,168,94,.18), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 2px, transparent 2px 9px);
+    pointer-events:none;
+  }
+  .ph .tag{
+    position:relative;z-index:1;
+    margin:14px;
+    font-family:var(--sans);
+    font-size:11px;letter-spacing:.14em;
+    color:var(--cream-dim);
+    background:rgba(0,0,0,.42);
+    border:1px solid var(--line);
+    padding:5px 10px;border-radius:999px;
+    backdrop-filter:blur(2px);
+  }
+  .ph .tag b{color:var(--amber);font-weight:700}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+  /* ===== header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(16px,4vw,40px);
+    background:linear-gradient(180deg, rgba(16,12,10,.92), rgba(16,12,10,0));
+    transition:background .3s,backdrop-filter .3s,padding .3s;
+  }
+  header.solid{background:rgba(16,12,10,.94);backdrop-filter:blur(8px);padding-block:11px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;letter-spacing:.08em}
+  .brand .lamp{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px 3px rgba(224,168,94,.7);animation:flick 4s infinite}
+  @keyframes flick{0%,100%{opacity:1}45%{opacity:.7}50%{opacity:.95}55%{opacity:.6}}
+  nav{display:flex;gap:28px;align-items:center;font-size:13px;letter-spacing:.08em}
+  nav .nav-links{display:flex;gap:26px}
+  nav a.menulink{color:var(--cream-dim);transition:color .2s}
+  nav a.menulink:hover{color:var(--amber)}
+  .btn-resv{
+    font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.08em;
+    background:var(--amber);color:#1a120a;
+    padding:10px 20px;border-radius:999px;
+    box-shadow:0 6px 20px rgba(224,168,94,.28);
+    transition:transform .15s,box-shadow .2s,background .2s;
+    white-space:nowrap;
+  }
+  .btn-resv:hover{transform:translateY(-1px);background:#eeb872;box-shadow:0 10px 26px rgba(224,168,94,.4)}
+
+  /* ===== hero ===== */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:80px}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg .ph{position:absolute;inset:0;border:none;border-radius:0}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(90deg, rgba(16,12,10,.92) 0%, rgba(16,12,10,.6) 45%, rgba(16,12,10,.25) 100%),
+               linear-gradient(0deg, rgba(16,12,10,.85), rgba(16,12,10,0) 55%);
+  }
+  .hero-inner{position:relative;z-index:2}
+  .hero .eyebrow{
+    font-size:12px;letter-spacing:.34em;color:var(--amber);
+    display:flex;align-items:center;gap:12px;margin-bottom:22px;
+  }
+  .hero .eyebrow::before{content:"";width:40px;height:1px;background:var(--amber)}
+  .hero h1{
+    font-family:var(--serif);font-weight:800;
+    font-size:clamp(34px,6.4vw,68px);line-height:1.32;letter-spacing:.02em;
+    text-shadow:0 2px 30px rgba(0,0,0,.6);
+  }
+  .hero h1 .accent{color:var(--amber)}
+  .hero p.lead{
+    margin-top:24px;max-width:30em;color:var(--cream-dim);
+    font-size:clamp(15px,1.7vw,18px);
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;align-items:center}
+  .cta-primary{
+    font-weight:700;letter-spacing:.06em;
+    background:var(--amber);color:#1a120a;
+    padding:16px 34px;border-radius:999px;font-size:15px;
+    box-shadow:0 10px 30px rgba(224,168,94,.32);
+    transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .cta-primary:hover{transform:translateY(-2px);background:#eeb872;box-shadow:0 16px 40px rgba(224,168,94,.45)}
+  .cta-ghost{
+    font-size:14px;letter-spacing:.06em;color:var(--cream);
+    padding:15px 28px;border:1px solid var(--line);border-radius:999px;
+    transition:border-color .2s,color .2s;
+  }
+  .cta-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .hero-meta{
+    position:absolute;bottom:30px;z-index:2;
+    display:flex;gap:28px;flex-wrap:wrap;
+    font-size:12.5px;letter-spacing:.1em;color:var(--muted);
+  }
+  .hero-meta b{color:var(--cream);font-weight:500}
+
+  /* ===== section base ===== */
+  section.block{padding:clamp(70px,11vw,130px) 0;position:relative}
+  .sec-head{margin-bottom:54px}
+  .sec-head .kicker{font-size:12px;letter-spacing:.32em;color:var(--amber);display:block;margin-bottom:16px}
+  .sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,42px);line-height:1.4}
+  .sec-head p{margin-top:18px;color:var(--cream-dim);max-width:42em}
+
+  /* concept */
+  .concept{background:var(--bg-2)}
+  .concept-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+  .concept-grid .ph{aspect-ratio:4/5;min-height:340px}
+  .concept-text h3{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.6;margin-bottom:22px;font-weight:600}
+  .concept-text p{color:var(--cream-dim);margin-bottom:18px}
+  .steps-note{margin-top:26px;display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);color:var(--amber);font-size:15px;letter-spacing:.06em;border-top:1px solid var(--line);padding-top:20px}
+
+  /* menu */
+  .menu-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}
+  .menu-item{display:flex;gap:14px;align-items:baseline;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .menu-item .mi-name{font-family:var(--serif);font-size:18px;font-weight:600;white-space:nowrap}
+  .menu-item .mi-dot{flex:1;border-bottom:1px dotted rgba(224,168,94,.35);transform:translateY(-4px)}
+  .menu-item .mi-price{font-family:var(--serif);color:var(--amber);font-weight:600;white-space:nowrap}
+  .menu-item .mi-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+  .menu-foot{margin-top:40px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+  /* gallery */
+  .gallery{background:var(--bg-2)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
+  .gal-grid .ph{width:100%;height:100%}
+  .g-tall{grid-row:span 2}
+  .g-wide{grid-column:span 2}
+
+  /* video strip */
+  .video-strip .ph{aspect-ratio:16/7;min-height:240px;align-items:center;justify-content:center}
+  .play{
+    position:relative;z-index:1;width:74px;height:74px;border-radius:50%;
+    border:1px solid var(--amber);display:grid;place-items:center;margin:auto;
+    background:rgba(0,0,0,.3);backdrop-filter:blur(2px);
+  }
+  .play::before{content:"";border-left:18px solid var(--amber);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .video-strip .vcap{position:absolute;z-index:1;bottom:16px;left:18px;font-size:12px;letter-spacing:.12em;color:var(--cream-dim)}
+
+  /* access */
+  .access-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:stretch}
+  .access-grid .ph{min-height:320px}
+  .info-table{width:100%;border-collapse:collapse}
+  .info-table th{text-align:left;font-weight:500;color:var(--amber);font-family:var(--serif);font-size:14px;letter-spacing:.08em;padding:16px 0;vertical-align:top;width:104px;white-space:nowrap}
+  .info-table td{padding:16px 0;border-bottom:1px solid var(--line);color:var(--cream-dim);font-size:14.5px}
+
+  /* final cta */
+  .final{
+    text-align:center;
+    background:
+      radial-gradient(70% 120% at 50% 0%, rgba(224,168,94,.16), transparent 60%),
+      var(--bg);
+    border-top:1px solid var(--line);
+  }
+  .final h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4.4vw,46px);line-height:1.45}
+  .final p{color:var(--cream-dim);margin:22px auto 38px;max-width:34em}
+
+  /* footer */
+  footer{background:#100c0a;padding:48px 0 70px;border-top:1px solid var(--line)}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  .foot-brand{font-family:var(--serif);font-weight:700;letter-spacing:.1em;font-size:18px;display:flex;align-items:center;gap:10px}
+  .foot-grid p{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.8}
+  .foot-links{display:flex;gap:22px;font-size:13px;color:var(--cream-dim);letter-spacing:.06em}
+  .foot-note{margin-top:40px;font-size:11.5px;color:#5f564b;letter-spacing:.04em;line-height:1.8}
+
+  /* mobile sticky reserve */
+  .mobile-resv{display:none}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    nav .nav-links{display:none}
+    .concept-grid,.access-grid{grid-template-columns:1fr}
+    .menu-list{grid-template-columns:1fr;gap:0}
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+    .hero-meta{position:static;margin-top:48px}
+    .hero{min-height:auto;padding-block:120px 70px}
+    header .btn-resv{display:none}
+    .mobile-resv{
+      display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:linear-gradient(180deg,rgba(16,12,10,0),rgba(16,12,10,.96) 30%);
+    }
+    .mobile-resv a{
+      display:block;text-align:center;font-weight:700;letter-spacing:.08em;
+      background:var(--amber);color:#1a120a;padding:16px;border-radius:14px;
+      box-shadow:0 8px 26px rgba(224,168,94,.4);
+    }
+    body{padding-bottom:78px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="brand"><span class="lamp"></span><span>地下喫茶 ともしび</span></div>
+  <nav>
+    <div class="nav-links">
+      <a class="menulink" href="#concept">コンセプト</a>
+      <a class="menulink" href="#menu">メニュー</a>
+      <a class="menulink" href="#gallery">店内</a>
+      <a class="menulink" href="#access">アクセス</a>
+    </div>
+    <a class="btn-resv" href="#reserve">ご予約</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="ph"><img src="img/img-01-hero.jpg" alt="地下店内、奥のバーカウンターと湯気の立つ珈琲"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">JIYUGAOKA · TOKYO ／ 自家焙煎</div>
+    <h1>階段を<span class="accent">13段</span>おりると、<br>街の音が、消える。</h1>
+    <p class="lead">路地裏の小さな扉。地下へ続く階段の先に、深煎りの香りと、ゆっくり流れる時間がある。あなたのための、ひとつの灯り。</p>
+    <div class="hero-cta">
+      <a class="cta-primary" href="#reserve">席を予約する →</a>
+      <a class="cta-ghost" href="#menu">メニューを見る</a>
+    </div>
+  </div>
+  <div class="wrap hero-meta">
+    <span>営業 <b>12:00 – 22:00</b></span>
+    <span>定休 <b>水曜</b></span>
+    <span>席数 <b>18席</b>（全席禁煙）</span>
+    <span>東京メトロ ◯◯駅 徒歩3分</span>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="block concept" id="concept">
+  <div class="wrap">
+    <div class="concept-grid">
+      <div class="ph reveal"><img src="img/img-02-drip.jpg" alt="ネルドリップで珈琲を淹れる手元"></div>
+      <div class="concept-text reveal">
+        <span class="sec-head kicker">CONCEPT</span>
+        <h3>「急がなくていい」を、<br>淹れています。</h3>
+        <p>ともしびは、東京の路地裏の地下にある小さな喫茶店です。1杯ずつネルドリップで落とす深煎り珈琲と、昔ながらの甘いものを。スマホを置いて、本でも開いて、ただぼんやりする。そんな時間のための場所です。</p>
+        <p>地下だから、外の景色は見えません。そのかわり、淹れたての湯気と、レコードの音と、隣の人の小さな笑い声がよく聞こえます。何もない贅沢を、どうぞ。</p>
+        <span class="steps-note">― 階段を13段、おりてきてください。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="block" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">MENU</span>
+      <h2>本日の、灯り。</h2>
+      <p>豆はすべて自家焙煎。深煎り中心の、苦みとコクのある一杯を。価格はすべて税込です。</p>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item reveal">
+        <span class="mi-name">ともしびブレンド</span><span class="mi-dot"></span><span class="mi-price">¥600</span>
+        <span class="mi-desc">深煎り・ネルドリップ。看板の一杯。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">本日の深煎り珈琲</span><span class="mi-dot"></span><span class="mi-price">¥650</span>
+        <span class="mi-desc">日替わりのシングルオリジン。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">水出し珈琲</span><span class="mi-dot"></span><span class="mi-price">¥700</span>
+        <span class="mi-desc">8時間かけて、ゆっくりと。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">ウインナ珈琲</span><span class="mi-dot"></span><span class="mi-price">¥720</span>
+        <span class="mi-desc">たっぷりの生クリームをのせて。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">自家製ガトーショコラ</span><span class="mi-dot"></span><span class="mi-price">¥600</span>
+        <span class="mi-desc">濃厚。珈琲とよく合います。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">昔ながらのプリン</span><span class="mi-dot"></span><span class="mi-price">¥520</span>
+        <span class="mi-desc">かたく、ほろ苦いカラメル。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">厚切りトースト（あんバター）</span><span class="mi-dot"></span><span class="mi-price">¥650</span>
+        <span class="mi-desc">炭火の香り、たっぷりのあんとバター。</span>
+      </div>
+      <div class="menu-item reveal">
+        <span class="mi-name">クリームソーダ</span><span class="mi-dot"></span><span class="mi-price">¥680</span>
+        <span class="mi-desc">エメラルドの定番。</span>
+      </div>
+    </div>
+    <p class="menu-foot">※ メニューは一例です。季節により内容が変わることがあります。</p>
+  </div>
+</section>
+
+<!-- VIDEO STRIP -->
+<section class="block video-strip" style="padding-top:0">
+  <div class="wrap">
+    <div class="ph reveal">
+      <div class="play"></div>
+      <span class="vcap"><b style="color:var(--amber)">VIDEO</b>　15秒の店内紹介ムービー（IMG-07 / 動画）</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="block gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">THE ROOM</span>
+      <h2>地下に灯る、18席。</h2>
+      <p>煉瓦の壁、低い天井、琥珀色のランプ。外の世界とは少しだけ違う時間が流れています。</p>
+    </div>
+    <div class="gal-grid">
+      <div class="ph g-tall reveal"><img src="img/img-03-counter.jpg" alt="地下喫茶のカウンター席"></div>
+      <div class="ph g-wide reveal"><img src="img/img-04-sofa.jpg" alt="奥の革張りソファ席とランプ"></div>
+      <div class="ph reveal"><img src="img/img-05-pudding.jpg" alt="深煎り珈琲と昔ながらのプリン"></div>
+      <div class="ph reveal"><img src="img/img-06-stairs.jpg" alt="地下へ続く階段と木の扉"></div>
+      <div class="ph g-wide reveal"><img src="img/img-08-records.jpg" alt="棚に並ぶレコードとターンテーブル"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="block" id="access">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">ACCESS</span>
+      <h2>見つけにくい店を、目指して。</h2>
+    </div>
+    <div class="access-grid">
+      <div class="reveal">
+        <table class="info-table">
+          <tr><th>店名</th><td>地下喫茶 ともしび</td></tr>
+          <tr><th>住所</th><td>東京都目黒区◯◯ 1-2-3 ◯◯ビル B1F<br><span style="color:var(--muted);font-size:12.5px">（※架空の店舗です）</span></td></tr>
+          <tr><th>営業時間</th><td>12:00 – 22:00（L.O. 21:30）</td></tr>
+          <tr><th>定休日</th><td>毎週水曜</td></tr>
+          <tr><th>席数</th><td>18席（カウンター6・テーブル12／全席禁煙）</td></tr>
+          <tr><th>アクセス</th><td>東京メトロ ◯◯駅 2番出口より徒歩3分。花屋の角を曲がり、地下へ続く階段をおりてください。</td></tr>
+          <tr><th>ご予約</th><td>2名様より承ります（当日席もあり）。</td></tr>
+        </table>
+      </div>
+      <div class="ph reveal"><img src="img/map-alley.jpg" alt="夜の路地、花屋の角と地下への入口"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="block final" id="reserve">
+  <div class="wrap">
+    <h2 class="reveal">今夜、灯りをひとつ、<br>あなたのために。</h2>
+    <p class="reveal">席のご予約はこちらから。階段の下で、お待ちしています。</p>
+    <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="cta-primary" href="#" onclick="return false;">席を予約する →</a>
+      <a class="cta-ghost" href="tel:00-0000-0000">電話で予約　03-0000-0000</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="lamp" style="width:8px;height:8px"></span>地下喫茶 ともしび</div>
+        <p>東京都目黒区◯◯ 1-2-3 B1F<br>12:00–22:00 ／ 水曜定休</p>
+      </div>
+      <div class="foot-links">
+        <a href="#concept">コンセプト</a>
+        <a href="#menu">メニュー</a>
+        <a href="#access">アクセス</a>
+        <a href="#reserve">ご予約</a>
+      </div>
+    </div>
+    <p class="foot-note">
+      この Web ページは、AIを使ったLP改善提案のデモ（モック）として制作した架空店舗の事例です。実在の店舗・団体とは一切関係ありません。掲載の画像枠（IMG-XX）はプレースホルダーで、別途用意した生成プロンプトで差し替える想定です。<br>
+      © TOMOSHIBI (demo) — “勝手にHPリノベ営業” sample.
+    </p>
+  </div>
+</footer>
+
+<div class="mobile-resv"><a href="#reserve">席を予約する</a></div>
+
+<script>
+  // header solidify on scroll
+  const hdr=document.getElementById('hdr');
+  const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>40);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // reveal on view
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.16});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
